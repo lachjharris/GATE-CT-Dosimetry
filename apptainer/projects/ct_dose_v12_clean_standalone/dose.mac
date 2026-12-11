@@ -1,16 +1,18 @@
 ################################
-# DoseActor for binary voxel phantom, downsample factor 4
+# Sample DoseActor
+# Dose grid matched 1:1 to the phantom image
+# (clean_labels_downsample4.mha: 323 x 323 x 129, 0.088 mm voxels, centred at 0),
+# so each dosel contains a single material and GATE's default
+# (VolumeWeighting) dose calculation is exact per voxel.
+# Edep is also saved so region dose = sum(Edep) / sum(mass) can be computed.
 ################################
 
 /gate/actor/addActor DoseActor CTDose
 /gate/actor/CTDose/attachTo voxelPhantom
-
-# Voxel phantom physical size is about 28.4 x 28.4 x 11.3 mm.
-# Dose grid is slightly larger, with 0.25 mm dose voxels.
 /gate/actor/CTDose/setPosition 0 0 0 mm
-/gate/actor/CTDose/setSize 30 30 14 mm
-/gate/actor/CTDose/setResolution 120 120 56
-
+/gate/actor/CTDose/setSize 28.424 28.424 11.352 mm
+/gate/actor/CTDose/setResolution 323 323 129
+/gate/actor/CTDose/enableEdep true
 /gate/actor/CTDose/enableDose true
 /gate/actor/CTDose/save /usershared/output/CTDose.mhd
 
