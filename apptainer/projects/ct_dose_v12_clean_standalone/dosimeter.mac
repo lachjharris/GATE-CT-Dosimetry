@@ -1,20 +1,26 @@
 #############################
-# Front-of-sample air dosimeter slab
+# Air dosimeter slab at the real dosimeter position
 #############################
 
-# Air scoring slab placed just upstream of the source-facing side of the sample.
-# Source is at z = -155 mm.
-# Detector is at z = +232 mm.
-# Voxel phantom spans approximately z = -5.6 to +5.7 mm.
+# Source is at z = -155 mm, so z = -26 mm is 129 mm from the source:
+# the same source-to-dosimeter distance as the measured air kerma
+# (3.465 Gy at SOD = 129 mm, M = 3 geometry). This allows a direct
+# comparison without inverse-square extrapolation.
 #
-# This slab is centred at z = -6.75 mm with thickness 1.0 mm,
-# so it spans z = -7.25 to -6.25 mm, slightly upstream of the sample.
+# Clearance from the rotating voxel phantom:
+#   phantom box half-sizes x,z = 14.212, 5.676 mm
+#   -> sweeps a radius of sqrt(14.212^2 + 5.676^2) = 15.3 mm about the y axis.
+#   Slab spans z = -26.5 to -25.5 mm, so its nearest point is 25.5 mm
+#   from the axis: no overlap at any rotation angle.
+#
+# Beam coverage: cone radius at 129 mm from source = 129 * tan(5.7 deg) = 12.9 mm;
+# slab corners reach sqrt(5^2 + 5^2) = 7.1 mm, so the slab is fully inside the beam.
 
 /gate/world/daughters/name airDosimeter
 /gate/world/daughters/insert box
 /gate/airDosimeter/geometry/setXLength 10.0 mm
 /gate/airDosimeter/geometry/setYLength 10.0 mm
 /gate/airDosimeter/geometry/setZLength 1.0 mm
-/gate/airDosimeter/placement/setTranslation 0.0 0.0 -6.75 mm
+/gate/airDosimeter/placement/setTranslation 0.0 0.0 -26.0 mm
 /gate/airDosimeter/setMaterial Air
 /gate/airDosimeter/vis/setColor green
