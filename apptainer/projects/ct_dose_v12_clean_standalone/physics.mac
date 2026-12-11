@@ -1,23 +1,11 @@
 ##############
-# EM PROCESS #
+# EM PHYSICS #
 ##############
-/gate/physics/addProcess PhotoElectric
-/gate/physics/processes/PhotoElectric/setModel StandardModel
+# Complete Geant4 EM physics constructor (G4EmLivermorePhysics, Geant4 11.3):
+#  - Livermore photoelectric, Compton and Rayleigh models for photons
+#  - Livermore ionisation for low-energy electrons
+#  - atomic de-excitation (fluorescence) enabled by default in this constructor
+# Replaces the older per-process setup from the GateContrib CT example
+# (Standard photoelectric, Penelope Compton/Rayleigh, no fluorescence).
 
-/gate/physics/addProcess Compton
-/gate/physics/processes/Compton/setModel PenelopeModel
-
-/gate/physics/addProcess RayleighScattering
-/gate/physics/processes/RayleighScattering/setModel PenelopeModel
-
-/gate/physics/addProcess ElectronIonisation
-/gate/physics/processes/ElectronIonisation/setModel StandardModel e-
-
-/gate/physics/addProcess Bremsstrahlung
-/gate/physics/processes/Bremsstrahlung/setModel StandardModel e-
-
-/gate/physics/addProcess MultipleScattering e-
-
-/gate/physics/processList Enabled
-/gate/physics/processList Initialized
-
+/gate/physics/addPhysicsList emlivermore

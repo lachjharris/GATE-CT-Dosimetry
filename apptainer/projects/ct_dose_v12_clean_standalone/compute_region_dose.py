@@ -4,15 +4,20 @@
 The CTDose grid matches the phantom image 1:1 (323 x 323 x 129, 0.088 mm),
 so every dose voxel holds exactly one label/material.
 
-Absolute scale: calibrated to the measured air kerma
-(3.465 Gy at 129 mm from the source; see compute_air_dosimeter_dose.py).
+Absolute scale: calibrated to the measured air kerma (3.465 Gy at 129 mm
+from the source), using the air-slab dose from the SAME run, so the
+calibration always matches the physics/geometry that produced the Edep.
+
+Usage: python3 compute_region_dose.py [output_dir]   (default: output)
 """
 import re
+import sys
 import numpy as np
 from pathlib import Path
 
-# Scale factors (simulated Gy -> real Gy for the 300 s scan)
-dosimeter_scale_factor = 7.017159e+05   # primary: 3.465 Gy / simulated air dose at 129 mm
+out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("output")
+
+measured_air_kerma_Gy = 3.465               # dose rate x 300 s, 129 mm from source
 flatfield_scale_factor = 736392.9434872426  # cross-check only (1 mm Si detector model)
 
 MEV_TO_J = 1.602176634e-13
@@ -49,8 +54,16 @@ def material_densities_g_cm3(db_path):
 
 
 labels, l_sp, l_off = read_mhd("Data/clean_labels_downsample4.mha", np.uint8)
-edep, e_sp, e_off = read_mhd("output/CTDose-Edep.mhd", np.float32)
-dose, _, _ = read_mhd("output/CTDose-Dose.mhd", np.float32)
+edep, e_sp, e_off = read_mhd(out / "CTDose-Edep.mhd", np.float32)
+dose, _, _ = read_mhd(out / "CTDose-Dose.mhd", np.float32)
+
+# Dosimeter calibration from this run's air slab
+air, _, _ = read_mhd(out / "AirDosimeterDose-Dose.mhd", np.float32)
+air_mean_sim = air.astype(np.float64).mean()
+dosimeter_scale_factor = measured_air_kerma_Gy / air_mean_sim
+print(f"Output: {out}")
+print(f"Air slab (sim, unscaled): {air_mean_sim:.6e} Gy -> dosimeter scale factor "
+      f"{dosimeter_scale_factor:.6e} (flat-field: {flatfield_scale_factor:.6e})")
 
 # Grid check: shapes, spacing and offsets must match.
 assert labels.shape == edep.shape, f"shape mismatch {labels.shape} vs {edep.shape}"
