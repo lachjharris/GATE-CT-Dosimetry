@@ -1,0 +1,49 @@
+###########################################################
+# Air kerma calibration run (no phantom, no detector)
+# Scores dose to air at 129 mm from the source (z = -26 mm),
+# the position of the real dosimeter measurement (3.465 Gy).
+# Uses the same source.mac and physics.mac as benchmarkCT.mac.
+###########################################################
+
+/gate/geometry/setMaterialDatabase /usershared/GateMaterials.db
+
+/gate/world/geometry/setXLength 50. cm
+/gate/world/geometry/setYLength 50. cm
+/gate/world/geometry/setZLength 50. cm
+/gate/world/setMaterial Air
+
+# 10 x 10 x 5 mm air slab centred 129 mm from the source.
+# Spans 126.5-131.5 mm from source; inverse-square averaging bias ~0.04%.
+/gate/world/daughters/name airCal
+/gate/world/daughters/insert box
+/gate/airCal/geometry/setXLength 10.0 mm
+/gate/airCal/geometry/setYLength 10.0 mm
+/gate/airCal/geometry/setZLength 5.0 mm
+/gate/airCal/placement/setTranslation 0.0 0.0 -26.0 mm
+/gate/airCal/setMaterial Air
+
+# Whole slab scored as one voxel -> uncertainty of the slab mean directly.
+/gate/actor/addActor DoseActor AirCalDose
+/gate/actor/AirCalDose/attachTo airCal
+/gate/actor/AirCalDose/setPosition 0 0 0 mm
+/gate/actor/AirCalDose/setSize 10.0 10.0 5.0 mm
+/gate/actor/AirCalDose/setResolution 1 1 1
+/gate/actor/AirCalDose/enableDose true
+/gate/actor/AirCalDose/enableUncertaintyDose true
+/gate/actor/AirCalDose/save /usershared/output/aircal/AirCalDose.mhd
+
+# Exact number of primaries and run time.
+/gate/actor/addActor SimulationStatisticActor stat
+/gate/actor/stat/save /usershared/output/aircal/stats.txt
+
+/control/execute /usershared/physics.mac
+/control/execute /usershared/verbose.mac
+
+/gate/run/initialize
+
+/control/execute /usershared/source.mac
+
+/gate/application/setTotalNumberOfPrimaries 200000000
+/gate/application/start
+
+exit
