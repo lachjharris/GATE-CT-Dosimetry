@@ -1,0 +1,13 @@
+##########################################
+# 5-minute rotating scan approximation
+##########################################
+
+# Physical scan duration = 300 s.
+# Time slice = 1 s gives 300 projection frames.
+# Source activity is reduced so total simulated primaries stay manageable.
+
+/gate/application/setTimeSlice     1.0 s
+/gate/application/setTimeStart     0.0 s
+/gate/application/setTimeStop      300.0 s
+
+/gate/application/startDAQ

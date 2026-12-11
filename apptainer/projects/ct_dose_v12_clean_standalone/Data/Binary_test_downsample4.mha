@@ -1,0 +1,13 @@
+ObjectType = Image
+NDims = 3
+BinaryData = True
+BinaryDataByteOrderMSB = False
+CompressedData = False
+TransformMatrix = 1 0 0 0 1 0 0 0 1
+Offset = -14.168 -14.168 -5.632
+CenterOfRotation = 0 0 0
+ElementSpacing = 0.088 0.088 0.088
+DimSize = 323 323 129
+AnatomicalOrientation = ???
+ElementType = MET_UCHAR
+ElementDataFile = Binary_test_downsample4.raw

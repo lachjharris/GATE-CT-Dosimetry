@@ -1,0 +1,78 @@
+#########################
+# SET MATERIAL DATABASE #
+#########################
+/gate/geometry/setMaterialDatabase /usershared/GateMaterials.db
+
+#########
+# WORLD #
+#########
+/gate/world/geometry/setXLength 50. cm
+/gate/world/geometry/setYLength 50. cm
+/gate/world/geometry/setZLength 50. cm
+/gate/world/setMaterial Air
+
+#######################################
+# CT scanner for small animal imaging #
+# 150x200 pixels                      #
+# size of pixels : 0.5x0.5x1.0 mm3    #
+# pixels are made up of silicon       #
+#######################################
+/control/execute /usershared/CTScanner.mac
+
+###################################
+# phantom in rotation (1 deg/s) : #
+#  * 1 water cylinder             #
+#  * 4 balls                      #
+###################################
+/control/execute /usershared/phantom.mac
+/control/execute /usershared/dosimeter.mac
+
+# Rotate voxel phantom through 360 degrees over 300 s.
+/gate/voxelPhantom/moves/insert rotation
+/gate/voxelPhantom/rotation/setSpeed 1.2 deg/s
+/gate/voxelPhantom/rotation/setAxis 0 1 0
+
+/control/execute /usershared/dose.mac
+
+###########
+# PHYSICS #
+###########
+/control/execute /usershared/physics.mac
+
+#############
+# DIGITIZER #
+#############
+/control/execute /usershared/digitizer.mac
+
+##########
+# OUTPUT #
+##########
+/control/execute /usershared/output.mac
+
+#############
+# VERBOSITY #
+#############
+/control/execute /usershared/verbose.mac
+
+##################
+# INITIALIZATION #
+##################
+/gate/run/initialize
+
+############################
+# VISUALIZATION PARAMETERS #
+############################
+#/control/execute /usershared/visu.mac
+#/vis/disable
+
+##############
+# SOURCE GPS #
+##############
+/control/execute /usershared/source.mac
+
+###############
+# ACQUISITION #
+###############
+/control/execute /usershared/acquisition.mac
+
+exit

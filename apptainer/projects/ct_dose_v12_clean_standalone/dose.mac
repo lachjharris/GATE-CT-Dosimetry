@@ -1,0 +1,27 @@
+################################
+# DoseActor for binary voxel phantom, downsample factor 4
+################################
+
+/gate/actor/addActor DoseActor CTDose
+/gate/actor/CTDose/attachTo voxelPhantom
+
+# Voxel phantom physical size is about 28.4 x 28.4 x 11.3 mm.
+# Dose grid is slightly larger, with 0.25 mm dose voxels.
+/gate/actor/CTDose/setPosition 0 0 0 mm
+/gate/actor/CTDose/setSize 30 30 14 mm
+/gate/actor/CTDose/setResolution 120 120 56
+
+/gate/actor/CTDose/enableDose true
+/gate/actor/CTDose/save /usershared/output/CTDose.mhd
+
+################################
+# Front-of-sample air dosimeter DoseActor
+################################
+
+/gate/actor/addActor DoseActor AirDosimeterDose
+/gate/actor/AirDosimeterDose/attachTo airDosimeter
+/gate/actor/AirDosimeterDose/setPosition 0 0 0 mm
+/gate/actor/AirDosimeterDose/setSize 10.0 10.0 1.0 mm
+/gate/actor/AirDosimeterDose/setResolution 10 10 1
+/gate/actor/AirDosimeterDose/enableDose true
+/gate/actor/AirDosimeterDose/save /usershared/output/AirDosimeterDose.mhd

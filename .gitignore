@@ -1,0 +1,21 @@
+# Ignore everything under apptainer/ by default (container image, old versions, data)
+apptainer/*
+!apptainer/projects/
+apptainer/projects/*
+
+# ...except the current version
+!apptainer/projects/ct_dose_v12_clean_standalone/
+
+# Within it: no simulation output or logs
+apptainer/projects/ct_dose_v12_clean_standalone/output/
+apptainer/projects/ct_dose_v12_clean_standalone/logs/
+
+# Within Data/: keep only the small headers and label->material tables
+apptainer/projects/ct_dose_v12_clean_standalone/Data/*
+!apptainer/projects/ct_dose_v12_clean_standalone/Data/*.mha
+!apptainer/projects/ct_dose_v12_clean_standalone/Data/label_to_material*.txt
+
+# General
+*.sif
+*.root
+__pycache__/

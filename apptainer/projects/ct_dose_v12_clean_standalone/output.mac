@@ -1,0 +1,19 @@
+########
+# ROOT output enabled for detector-event checking
+########
+/gate/output/root/enable
+/gate/output/root/setFileName /usershared/output/sample_debug
+/gate/output/root/setRootHitFlag 1
+/gate/output/root/setRootSinglesFlag 1
+/gate/output/root/setRootNtupleFlag 0
+/gate/output/verbose 2
+
+############
+# CT Image
+############
+/gate/output/imageCT/verbose 0
+/gate/output/imageCT/enable
+/gate/output/imageCT/setFileName /usershared/output/benchmarkCT
+
+/gate/random/setEngineName MersenneTwister
+/gate/output/imageCT/setStartSeed 567489

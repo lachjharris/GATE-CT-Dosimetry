@@ -1,0 +1,20 @@
+#############################
+# Front-of-sample air dosimeter slab
+#############################
+
+# Air scoring slab placed just upstream of the source-facing side of the sample.
+# Source is at z = -155 mm.
+# Detector is at z = +232 mm.
+# Voxel phantom spans approximately z = -5.6 to +5.7 mm.
+#
+# This slab is centred at z = -6.75 mm with thickness 1.0 mm,
+# so it spans z = -7.25 to -6.25 mm, slightly upstream of the sample.
+
+/gate/world/daughters/name airDosimeter
+/gate/world/daughters/insert box
+/gate/airDosimeter/geometry/setXLength 10.0 mm
+/gate/airDosimeter/geometry/setYLength 10.0 mm
+/gate/airDosimeter/geometry/setZLength 1.0 mm
+/gate/airDosimeter/placement/setTranslation 0.0 0.0 -6.75 mm
+/gate/airDosimeter/setMaterial Air
+/gate/airDosimeter/vis/setColor green

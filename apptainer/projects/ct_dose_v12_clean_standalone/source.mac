@@ -1,0 +1,125 @@
+/gate/source/addSource xraygun
+/gate/source/verbose 0
+/gate/source/xraygun/setActivity 33333.3 becquerel
+/gate/source/xraygun/gps/verbose 0
+/gate/source/xraygun/gps/particle gamma
+/gate/source/xraygun/gps/energytype Arb
+/gate/source/xraygun/gps/histname arb
+/gate/source/xraygun/gps/emin 5.00 keV
+/gate/source/xraygun/gps/emax 50.00 keV
+# Ag unfiltered 50 kVp spectrum from Ag_unfiltered_50kVp_spectrum.csv
+# Downsampled to <=100 bins to avoid huge GPS histogram
+# CSV Energy is keV; GATE histpoint energy is MeV
+# Truncated to 5-50 keV
+/gate/source/xraygun/gps/histpoint 0.00522500 601.90909
+/gate/source/xraygun/gps/histpoint 0.00567500 635.63636
+/gate/source/xraygun/gps/histpoint 0.00612500 747.72727
+/gate/source/xraygun/gps/histpoint 0.00657500 962.66667
+/gate/source/xraygun/gps/histpoint 0.00702500 1241.6364
+/gate/source/xraygun/gps/histpoint 0.00747500 1712.3636
+/gate/source/xraygun/gps/histpoint 0.00792500 2160.2727
+/gate/source/xraygun/gps/histpoint 0.00837500 2647.5
+/gate/source/xraygun/gps/histpoint 0.00882500 3062.7273
+/gate/source/xraygun/gps/histpoint 0.00927500 3476.3636
+/gate/source/xraygun/gps/histpoint 0.00972500 3857.5455
+/gate/source/xraygun/gps/histpoint 0.01017500 4131.5833
+/gate/source/xraygun/gps/histpoint 0.01062500 4320.6364
+/gate/source/xraygun/gps/histpoint 0.01107500 4594.7273
+/gate/source/xraygun/gps/histpoint 0.01152500 4725.4545
+/gate/source/xraygun/gps/histpoint 0.01197500 4839.3333
+/gate/source/xraygun/gps/histpoint 0.01242500 4867.2727
+/gate/source/xraygun/gps/histpoint 0.01287500 4920.4545
+/gate/source/xraygun/gps/histpoint 0.01332500 4906.75
+/gate/source/xraygun/gps/histpoint 0.01377500 4870.7273
+/gate/source/xraygun/gps/histpoint 0.01422500 4834.5455
+/gate/source/xraygun/gps/histpoint 0.01467500 4706.4545
+/gate/source/xraygun/gps/histpoint 0.01512500 4683.1667
+/gate/source/xraygun/gps/histpoint 0.01557500 4589.4545
+/gate/source/xraygun/gps/histpoint 0.01602500 4517.2727
+/gate/source/xraygun/gps/histpoint 0.01647500 4444.5455
+/gate/source/xraygun/gps/histpoint 0.01692500 4333.3333
+/gate/source/xraygun/gps/histpoint 0.01737500 4527.8182
+/gate/source/xraygun/gps/histpoint 0.01782500 4183.4545
+/gate/source/xraygun/gps/histpoint 0.01827500 4006.9091
+/gate/source/xraygun/gps/histpoint 0.01872500 3944.3333
+/gate/source/xraygun/gps/histpoint 0.01917500 3852.6364
+/gate/source/xraygun/gps/histpoint 0.01962500 3826.3636
+/gate/source/xraygun/gps/histpoint 0.02007500 3707.3636
+/gate/source/xraygun/gps/histpoint 0.02052500 3636.25
+/gate/source/xraygun/gps/histpoint 0.02097500 3670
+/gate/source/xraygun/gps/histpoint 0.02142500 4387.3636
+/gate/source/xraygun/gps/histpoint 0.02187500 17828.636
+/gate/source/xraygun/gps/histpoint 0.02232500 18761.75
+/gate/source/xraygun/gps/histpoint 0.02277500 3552.4545
+/gate/source/xraygun/gps/histpoint 0.02322500 3001.5455
+/gate/source/xraygun/gps/histpoint 0.02367500 2985.4545
+/gate/source/xraygun/gps/histpoint 0.02412500 3003.3333
+/gate/source/xraygun/gps/histpoint 0.02457500 4508.4545
+/gate/source/xraygun/gps/histpoint 0.02502500 6707.0909
+/gate/source/xraygun/gps/histpoint 0.02547500 3548.0909
+/gate/source/xraygun/gps/histpoint 0.02592500 2470.75
+/gate/source/xraygun/gps/histpoint 0.02637500 2230.1818
+/gate/source/xraygun/gps/histpoint 0.02682500 1957.9091
+/gate/source/xraygun/gps/histpoint 0.02727500 1930.9167
+/gate/source/xraygun/gps/histpoint 0.02772500 1860.3636
+/gate/source/xraygun/gps/histpoint 0.02817500 1843
+/gate/source/xraygun/gps/histpoint 0.02862500 1803
+/gate/source/xraygun/gps/histpoint 0.02907500 1768.5
+/gate/source/xraygun/gps/histpoint 0.02952500 1747.7273
+/gate/source/xraygun/gps/histpoint 0.02997500 1711.2727
+/gate/source/xraygun/gps/histpoint 0.03042500 1658.7273
+/gate/source/xraygun/gps/histpoint 0.03087500 1642.9167
+/gate/source/xraygun/gps/histpoint 0.03132500 1613
+/gate/source/xraygun/gps/histpoint 0.03177500 1509.0909
+/gate/source/xraygun/gps/histpoint 0.03222500 1385.2727
+/gate/source/xraygun/gps/histpoint 0.03267500 1379.25
+/gate/source/xraygun/gps/histpoint 0.03312500 1352.2727
+/gate/source/xraygun/gps/histpoint 0.03357500 1341.9091
+/gate/source/xraygun/gps/histpoint 0.03402500 1279.6364
+/gate/source/xraygun/gps/histpoint 0.03447500 1261.5
+/gate/source/xraygun/gps/histpoint 0.03492500 1244.9091
+/gate/source/xraygun/gps/histpoint 0.03537500 1222.1818
+/gate/source/xraygun/gps/histpoint 0.03582500 1188.5455
+/gate/source/xraygun/gps/histpoint 0.03627500 1144.9167
+/gate/source/xraygun/gps/histpoint 0.03672500 1137.9091
+/gate/source/xraygun/gps/histpoint 0.03717500 1107.3636
+/gate/source/xraygun/gps/histpoint 0.03762500 1096.7273
+/gate/source/xraygun/gps/histpoint 0.03807500 1070.6667
+/gate/source/xraygun/gps/histpoint 0.03852500 1028.3636
+/gate/source/xraygun/gps/histpoint 0.03897500 1000.1818
+/gate/source/xraygun/gps/histpoint 0.03942500 973.63636
+/gate/source/xraygun/gps/histpoint 0.03987500 933.5
+/gate/source/xraygun/gps/histpoint 0.04032500 920.90909
+/gate/source/xraygun/gps/histpoint 0.04077500 896.18182
+/gate/source/xraygun/gps/histpoint 0.04122500 847.83333
+/gate/source/xraygun/gps/histpoint 0.04167500 831.81818
+/gate/source/xraygun/gps/histpoint 0.04212500 805
+/gate/source/xraygun/gps/histpoint 0.04257500 799.81818
+/gate/source/xraygun/gps/histpoint 0.04302500 757.75
+/gate/source/xraygun/gps/histpoint 0.04347500 745.09091
+/gate/source/xraygun/gps/histpoint 0.04392500 716.72727
+/gate/source/xraygun/gps/histpoint 0.04437500 663.45455
+/gate/source/xraygun/gps/histpoint 0.04482500 619.41667
+/gate/source/xraygun/gps/histpoint 0.04527500 579.09091
+/gate/source/xraygun/gps/histpoint 0.04572500 560.54545
+/gate/source/xraygun/gps/histpoint 0.04617500 518.45455
+/gate/source/xraygun/gps/histpoint 0.04662500 481.41667
+/gate/source/xraygun/gps/histpoint 0.04707500 442.18182
+/gate/source/xraygun/gps/histpoint 0.04752500 392.72727
+/gate/source/xraygun/gps/histpoint 0.04797500 328.72727
+/gate/source/xraygun/gps/histpoint 0.04842500 281.16667
+/gate/source/xraygun/gps/histpoint 0.04887500 218
+/gate/source/xraygun/gps/histpoint 0.04932500 154.81818
+/gate/source/xraygun/gps/histpoint 0.04977500 104.90909
+/gate/source/xraygun/gps/arbint Lin
+/gate/source/xraygun/gps/type Plane
+# Focal spot approximated as uniform disk.
+# Measured Gaussian sigma = 5.4 um, equivalent FWHM = 12.7 um.
+# Disk radius chosen as FWHM/2 = 6.35 um = 0.00635 mm.
+/gate/source/xraygun/gps/shape Circle
+/gate/source/xraygun/gps/radius 0.00635 mm
+/gate/source/xraygun/gps/mintheta 0  deg
+/gate/source/xraygun/gps/maxtheta  5.7 deg
+/gate/source/xraygun/gps/centre 0. 0. -15.5 cm
+/gate/source/xraygun/gps/angtype iso
+/gate/source/list

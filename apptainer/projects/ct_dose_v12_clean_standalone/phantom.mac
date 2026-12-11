@@ -1,0 +1,21 @@
+#############################
+# Clean labelled voxel phantom
+#############################
+
+# clean_labels_downsample4.mha:
+# - labels: 1 = Air, 2 = tissue, 3 = bone
+# - material mapping:
+#     1 -> Air
+#     2 -> Water
+#     3 -> SpineBone
+# - spacing: 0.088 mm
+# - dimensions: 323 x 323 x 129
+
+/gate/world/daughters/name voxelPhantom
+/gate/world/daughters/insert ImageNestedParametrisedVolume
+
+/gate/voxelPhantom/geometry/setHUToMaterialFile /usershared/Data/label_to_material_clean.txt
+/gate/voxelPhantom/geometry/setImage /usershared/Data/clean_labels_downsample4.mha
+
+/gate/voxelPhantom/vis/forceWireframe
+/gate/voxelPhantom/vis/setColor cyan
